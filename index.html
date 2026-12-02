@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="index.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Maquetacion Pelis AJAX</title>
+</head>
+<body>
+    <h1>Maquetador de Peliculas</h1>
+    <input type="text" id="buscador" placeholder="Mínimo 3 letras...">
+    <button id="buscar">Buscar</button>
+    <select id="tipo">
+        <option value="movie" selected>Peliculas</option>
+        <option value="series">Series</option>
+    </select>
+    <button id="btnMostrar">Mis favoritos</button>
+    <div id="catalogo">
+
+    </div>
+    <div id="favoritos"></div>
+    <div id="detalles">
+        <button id="btnFav">Agregar a Favoritos</button>
+        <button id="btnCerrar">Cerrar</button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+/* Variables de tema streaming */
+:root {
+    --bg-main: #0b0d13;
+    --bg-card: #151924;
+    --bg-card-hover: #1c2231;
+    --accent: #e50914;
+    --accent-hover: #f40612;
+    --text-main: #f5f7fa;
+    --text-muted: #9aa4b8;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --radius: 10px;
+    --transition: 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 2rem 4%;
+    min-height: 100vh;
+}
+
+/* Cabecera y barra de búsqueda */
+h1 {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 1.1em;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+/* Agrupa visualmente input y botón de buscar */
+#buscador {
+    width: min(100%, 420px);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    margin-right: 0.5rem;
+}
+
+#buscador:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+}
+
+/* Botones principales (#buscar y #cargar) */
+button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--radius);
+    transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+#buscar {
+    padding: 0.75rem 1.4rem;
+    background-color: var(--accent);
+    color: #fff;
+}
+
+#buscar:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.35);
+}
+
+#buscar:active {
+    transform: translateY(0);
+}
+
+/* Grid de películas estilo catálogo streaming */
+#catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.2rem;
+}
+
+/* Tarjeta de película (el div creado en maquetar()) */
+#catalogo > div {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+#catalogo > div:hover {
+    transform: translateY(-6px) scale(1.015);
+    background-color: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+/* Póster */
+#catalogo > div img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    background-color: #1e2433;
+    transition: transform 0.4s ease;
+}
+
+#catalogo > div:hover img {
+    transform: scale(1.03);
+}
+
+/* Título de la película */
+#catalogo > div h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 0.85rem 0.9rem 0.35rem;
+    color: var(--text-main);
+    /* Limita a 2 líneas con puntos suspensivos */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Contenedor .info (año, tipo, ID) */
+#catalogo > div .info {
+    margin-top: auto;
+    padding: 0 0.9rem 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+}
+
+/* Año (h3 dentro de .info) como insignia/badge */
+#catalogo > div .info h3 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: rgba(229, 9, 20, 0.85);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* Tipo e ID (p dentro de .info) */
+#catalogo > div .info p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+#catalogo > div .info p:last-child {
+    width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    opacity: 0.75;
+}
+
+/*--------------\
+|    DETALLES   |
+\--------------*/
+#detalles {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.78);
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 100;
+}
+
+.tarjeta-detalle {
+    position: relative;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    max-width: 680px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+.tarjeta-detalle img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 2px);
+}
+
+.detalle-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.detalle-datos h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.detalle-datos p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.detalle-datos strong {
+    color: var(--text-main);
+}
+
+#cerrar {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    padding: 0.6rem 1.1rem;
+    background-color: var(--accent);
+    color: #fff;
+}
+
+#cerrar:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Ajustes en pantallas pequeñas */
+@media (max-width: 520px) {
+    #buscador {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.6rem;
+    }
+
+    #buscar {
+        width: 100%;
+    }
+
+    #catalogo {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+}
+
+.tarjeta-detalle {
+    grid-template-columns: 1fr;
+}
+
+.tarjeta-detalle img {
+    max-width: 220px;
+    margin: 0 auto;
+}
