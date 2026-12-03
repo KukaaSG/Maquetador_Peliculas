@@ -47,9 +47,8 @@ h1::before {
     border-radius: 3px;
 }
 
-/* Agrupa visualmente input y botón de buscar */
 #buscador {
-    width: min(100%, 420px);
+    width: min(100%, 360px);
     padding: 0.75rem 1rem;
     font-size: 1rem;
     color: var(--text-main);
@@ -61,12 +60,43 @@ h1::before {
     margin-right: 0.5rem;
 }
 
-#buscador:focus {
+#buscador:focus,
+#tipo:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
 }
 
-/* Botones principales (#buscar y #cargar) */
+/* Filtro Películas / Series (#tipo) */
+#tipo {
+    padding: 0.75rem 2.2rem 0.75rem 0.95rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    outline: none;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa4b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+#tipo:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+#tipo option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Botones principales */
 button {
     font-family: inherit;
     font-size: 0.95rem;
@@ -74,13 +104,14 @@ button {
     cursor: pointer;
     border: none;
     border-radius: var(--radius);
-    transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
 #buscar {
     padding: 0.75rem 1.4rem;
     background-color: var(--accent);
     color: #fff;
+    margin-right: 0.5rem;
 }
 
 #buscar:hover {
@@ -93,16 +124,36 @@ button {
     transform: translateY(0);
 }
 
-/* Grid de películas estilo catálogo streaming */
-#catalogo {
+/* Botón Mis favoritos (#btnMostrar) */
+#btnMostrar {
+    padding: 0.75rem 1.25rem;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid rgba(229, 9, 20, 0.45);
+}
+
+#btnMostrar:hover {
+    background-color: rgba(229, 9, 20, 0.14);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+#btnMostrar:active {
+    transform: translateY(0);
+}
+
+/* Grid de películas estilo catálogo streaming y contenedor de favoritos */
+#catalogo,
+#favoritos:not(:empty) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 1.5rem;
     margin-top: 2.2rem;
 }
 
-/* Tarjeta de película (el div creado en maquetar()) */
-#catalogo > div {
+/* Tarjeta de película */
+#catalogo > div,
+#favoritos > div {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius);
@@ -112,7 +163,8 @@ button {
     transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
-#catalogo > div:hover {
+#catalogo > div:hover,
+#favoritos > div:hover {
     transform: translateY(-6px) scale(1.015);
     background-color: var(--bg-card-hover);
     border-color: rgba(255, 255, 255, 0.18);
@@ -121,7 +173,8 @@ button {
 }
 
 /* Póster */
-#catalogo > div img {
+#catalogo > div img,
+#favoritos > div img {
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
@@ -130,26 +183,28 @@ button {
     transition: transform 0.4s ease;
 }
 
-#catalogo > div:hover img {
+#catalogo > div:hover img,
+#favoritos > div:hover img {
     transform: scale(1.03);
 }
 
 /* Título de la película */
-#catalogo > div h2 {
+#catalogo > div h2,
+#favoritos > div h2 {
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.3;
     padding: 0.85rem 0.9rem 0.35rem;
     color: var(--text-main);
-    /* Limita a 2 líneas con puntos suspensivos */
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-/* Contenedor .info (año, tipo, ID) */
-#catalogo > div .info {
+/* Contenedor .info */
+#catalogo > div .info,
+#favoritos > div .info {
     margin-top: auto;
     padding: 0 0.9rem 0.9rem;
     display: flex;
@@ -158,8 +213,8 @@ button {
     gap: 0.4rem 0.6rem;
 }
 
-/* Año (h3 dentro de .info) como insignia/badge */
-#catalogo > div .info h3 {
+#catalogo > div .info h3,
+#favoritos > div .info h3 {
     font-size: 0.78rem;
     font-weight: 700;
     color: #fff;
@@ -168,13 +223,14 @@ button {
     border-radius: 4px;
 }
 
-/* Tipo e ID (p dentro de .info) */
-#catalogo > div .info p {
+#catalogo > div .info p,
+#favoritos > div .info p {
     font-size: 0.78rem;
     color: var(--text-muted);
 }
 
-#catalogo > div .info p:last-child {
+#catalogo > div .info p:last-child,
+#favoritos > div .info p:last-child {
     width: 100%;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.72rem;
@@ -189,8 +245,10 @@ button {
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.78);
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 1rem;
     padding: 1.5rem;
     z-index: 100;
 }
@@ -236,42 +294,64 @@ button {
     color: var(--text-main);
 }
 
-#cerrar {
-    position: fixed;
-    top: 1.25rem;
-    right: 1.5rem;
-    padding: 0.6rem 1.1rem;
+/* Botón Agregar a Favoritos (#btnFav) */
+#btnFav {
+    padding: 0.7rem 1.35rem;
     background-color: var(--accent);
     color: #fff;
 }
 
-#cerrar:hover {
+#btnFav:hover {
     background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.35);
 }
 
-/* Ajustes en pantallas pequeñas */
-@media (max-width: 520px) {
-    #buscador {
+/* Botón Cerrar (#btnCerrar) */
+#btnCerrar {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.5rem;
+    padding: 0.6rem 1.1rem;
+    background-color: var(--bg-card-hover);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+}
+
+#btnCerrar:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+/*-------------------\
+|    MEDIA QUERIES   |
+\-------------------*/
+@media (max-width: 640px) {
+    #buscador,
+    #tipo,
+    #buscar,
+    #btnMostrar {
         width: 100%;
         margin-right: 0;
         margin-bottom: 0.6rem;
     }
 
-    #buscar {
-        width: 100%;
+    #btnMostrar {
+        margin-bottom: 0;
     }
 
-    #catalogo {
+    #catalogo,
+    #favoritos:not(:empty) {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: 1rem;
     }
-}
 
-.tarjeta-detalle {
-    grid-template-columns: 1fr;
-}
+    .tarjeta-detalle {
+        grid-template-columns: 1fr;
+    }
 
-.tarjeta-detalle img {
-    max-width: 220px;
-    margin: 0 auto;
+    .tarjeta-detalle img {
+        max-width: 220px;
+        margin: 0 auto;
+    }
 }

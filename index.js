@@ -81,39 +81,39 @@ function cargarMas(){
 
 function maquetar(pelis){
     for(let pelicula of pelis.Search){
-            let tarjeta = document.createElement("div");
+        let tarjeta = document.createElement("div");
 
-            let poster = document.createElement("img");
-            var tieneUrlValida = pelicula.Poster && pelicula.Poster !== "N/A";
-            poster.src = tieneUrlValida ? pelicula.Poster : IMAGEN_DEFAULT;
-            poster.alt = `Póster de ${pelicula.Title}`;
-            poster.onerror = function () {
-                this.onerror = null;
-                this.src = IMAGEN_DEFAULT;
-            };
-            tarjeta.appendChild(poster);
+        let poster = document.createElement("img");
+        var tieneUrlValida = pelicula.Poster && pelicula.Poster !== "N/A";
+        poster.src = tieneUrlValida ? pelicula.Poster : IMAGEN_DEFAULT;
+        poster.alt = `Póster de ${pelicula.Title}`;
+        poster.onerror = function () {
+            this.onerror = null;
+            this.src = IMAGEN_DEFAULT;
+        };
+        tarjeta.appendChild(poster);
+        
+        let titulo = document.createElement("h2");
+        titulo.textContent = pelicula.Title;
+        tarjeta.appendChild(titulo);
+        
+        let info = document.createElement("div");
+        info.classList.add("info");
+
+            let anio = document.createElement("h3");
+            anio.textContent = pelicula.Year;
+            info.appendChild(anio);
+
+            let tipo = document.createElement("p");
+            tipo.textContent = "Tipo: "+pelicula.Type;
+            info.appendChild(tipo);
+
+        tarjeta.appendChild(info);
+        tarjeta.addEventListener("click", () => verDetalles(pelicula.imdbID));
             
-            let titulo = document.createElement("h2");
-            titulo.textContent = pelicula.Title;
-            tarjeta.appendChild(titulo);
-            
-            let info = document.createElement("div");
-            info.classList.add("info");
-
-                let anio = document.createElement("h3");
-                anio.textContent = pelicula.Year;
-                info.appendChild(anio);
-
-                let tipo = document.createElement("p");
-                tipo.textContent = "Tipo: "+pelicula.Type;
-                info.appendChild(tipo);
-
-            tarjeta.appendChild(info);
-            tarjeta.addEventListener("click", () => verDetalles(pelicula.imdbID));
-                
-            catalogo.appendChild(tarjeta);
-        }
+        catalogo.appendChild(tarjeta);
     }
+}
 
 function verDetalles(imdbID){
     detallesPopUp.style.display = "flex";
@@ -139,7 +139,7 @@ function verDetalles(imdbID){
                         <p><strong>Director:</strong> ${peli.Director}</p>
                         <p><strong>Actores:</strong> ${peli.Actors}</p>
                         <p><strong>Sinópsis:</strong> ${peli.Plot}</p>
-                        <p><strong>Metacrtici Rating:</strong> ${peli.Metascore}</p>
+                        <p><strong>Metacritic Rating:</strong> ${peli.Metascore}</p>
                         <p><strong>IMDB Rating:</strong> ${peli.imdbRating}</p>
                     </div>
                 </div>
@@ -149,13 +149,24 @@ function verDetalles(imdbID){
         });
 }
 
+
+/*----------------\
+|    FAVORITOS    |
+\----------------*/
 function toggleFav(imdbID){
-    favs.push(imdbID);
+    if(!favs.includes(imdbID)){
+        favs.push(imdbID);
+    }
+    else{
+        favs.splice(favs.indexOf(imdbID),1);
+    }
+
     localStorage.setItem("favoritos", JSON.stringify(favs));
 }
 
 function mostrarFav(){
     let arrayFavs = JSON.parse(localStorage.getItem("favoritos"));
+    buscador.value = "";
     catalogo.innerHTML = "";
 
     for(let fav of arrayFavs){
@@ -163,7 +174,41 @@ function mostrarFav(){
         .then(response => response.json())
         .then(data => {
                 console.log(data);
-                maquetar(data);
+                maquetarFavs(data);
             });
     }
+}
+
+function maquetarFavs(pelicula){
+    let tarjeta = document.createElement("div");
+
+    let poster = document.createElement("img");
+    var tieneUrlValida = pelicula.Poster && pelicula.Poster !== "N/A";
+    poster.src = tieneUrlValida ? pelicula.Poster : IMAGEN_DEFAULT;
+    poster.alt = `Póster de ${pelicula.Title}`;
+    poster.onerror = function () {
+        this.onerror = null;
+        this.src = IMAGEN_DEFAULT;
+    };
+    tarjeta.appendChild(poster);
+    
+    let titulo = document.createElement("h2");
+    titulo.textContent = pelicula.Title;
+    tarjeta.appendChild(titulo);
+    
+    let info = document.createElement("div");
+    info.classList.add("info");
+
+        let anio = document.createElement("h3");
+        anio.textContent = pelicula.Year;
+        info.appendChild(anio);
+
+        let tipo = document.createElement("p");
+        tipo.textContent = "Tipo: "+pelicula.Type;
+        info.appendChild(tipo);
+
+    tarjeta.appendChild(info);
+    tarjeta.addEventListener("click", () => verDetalles(pelicula.imdbID));
+        
+    catalogo.appendChild(tarjeta);
 }
